@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  /* Strict 5-Color Hapi Homes Palette (PDF Pages 38 & 40) */
+  --color-canvas: #F5F5F5;
+  --color-graphite: #161F28;
+  --color-sand: #D9D4C8;
+  --color-sawdust: #AAA295;
+  --color-warm-wood: #DD4223;
+
+  --font-display: "Founders Grotesk", "Switzer", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Founders Grotesk Text", "Switzer", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif-italic: "Family", "Newsreader", Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+  --hapi-canvas: #F5F5F5;
+  --hapi-graphite: #161F28;
+  --hapi-sand: #D9D4C8;
+  --hapi-sawdust: #AAA295;
+  --hapi-warm-wood: #DD4223;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--hapi-canvas);
+  color: var(--hapi-graphite);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* PDF Page 42 Type System:
+ * Headlines combine Founders Grotesk Medium with Family Italic.
+ * Family Italic is always 3pt smaller than Founders Grotesk Medium, used sparingly for emphasis.
+ */
+.hapi-headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.03;
+}
+
+.hapi-italic {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(1em - 3pt);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  line-height: 0.96;
+}
+
+.hapi-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Kinetic pattern animation (PDF Page 45) */
+@keyframes hapiPatternDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-120px, -168px, 0);
+  }
+}
+
+@keyframes hapiPatternShimmer {
+  0%, 100% {
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dashoffset: 48;
+  }
+}
+
+.hapi-pattern-kinetic {
+  animation: hapiPatternDrift 34s linear infinite;
+  will-change: transform;
+}
+
+.hapi-pattern-perspective-kinetic {
+  animation: hapiPatternDrift 28s linear infinite reverse;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hapi-pattern-kinetic,
+  .hapi-pattern-perspective-kinetic {
+    animation: none;
+  }
+}
